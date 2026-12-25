@@ -12,7 +12,10 @@
     <h1 class="title">hello Ian!</h1>
     <div class="view" id="view-home">
       <section class="card" aria-label="SJ Bus 傻鸡巴士">
-        <div class="card-logo" aria-hidden="true">SJ</div>
+        <div class="card-logo" aria-hidden="true">
+          <span class="card-logo-fallback">SJ</span>
+          <canvas class="card-logo-canvas"></canvas>
+        </div>
         <div class="card-body">
           <p class="card-name">SJ Bus</p>
           <p class="card-desc">傻鸡巴士</p>
@@ -95,5 +98,6 @@
     });
   </script>
   <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/logo-particles.js"></script>
 </body>
 </html>
