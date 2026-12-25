@@ -26,28 +26,34 @@
       </section>
     </div>
     <div class="view" id="view-menu" hidden>
-      <section class="card menu-card" aria-label="SJ Bus 导航">
+      <section class="card menu-card" aria-label="SJ Bus 导航" data-i18n-aria-label="navLabel">
         <div class="menu-header">
-          <button class="back-btn" id="back-btn" type="button" aria-label="返回">
+          <button class="back-btn" id="back-btn" type="button" aria-label="返回" data-i18n-aria-label="back">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="15 5 8 12 15 19" />
             </svg>
           </button>
           <div class="lang-switcher">
-            <button class="lang-btn" id="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="切换语言">简体中文</button>
+            <button class="lang-btn" id="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="切换语言" data-i18n-aria-label="switchLang">简体中文</button>
             <div class="lang-menu" id="lang-menu" role="listbox" hidden>
-              <button class="lang-option" type="button" role="option" aria-selected="true">简体中文</button>
-              <button class="lang-option" type="button" role="option" aria-selected="false">繁体中文</button>
-              <button class="lang-option" type="button" role="option" aria-selected="false">English</button>
+              <button class="lang-option" type="button" role="option" data-lang="zh-CN" aria-selected="true">简体中文</button>
+              <button class="lang-option" type="button" role="option" data-lang="zh-TW" aria-selected="false">繁體中文</button>
+              <button class="lang-option" type="button" role="option" data-lang="en" aria-selected="false">English</button>
             </div>
           </div>
         </div>
-        <button class="menu-btn" type="button">线路图</button>
-        <button class="menu-btn" type="button">站点信息</button>
-        <button class="menu-btn" type="button">巴士路线</button>
+        <button class="menu-btn" type="button" data-i18n="routeMap">线路图</button>
+        <button class="menu-btn" type="button" data-i18n="stationInfo">站点信息</button>
+        <button class="menu-btn" type="button" data-i18n="busRoutes">巴士路线</button>
       </section>
     </div>
   </main>
+  <div class="modal" id="coming-soon-modal" role="dialog" aria-modal="true" aria-labelledby="coming-soon-text" hidden>
+    <div class="modal-content">
+      <p class="modal-text" id="coming-soon-text" data-i18n="comingSoon">功能开发中，敬请期待</p>
+      <button class="modal-confirm" id="modal-confirm-btn" type="button" data-i18n="modalConfirm">确定</button>
+    </div>
+  </div>
   <script>
     const homeView = document.getElementById('view-home');
     const menuView = document.getElementById('view-menu');
@@ -59,35 +65,35 @@
       menuView.hidden = true;
       homeView.hidden = false;
     });
-    const langBtn = document.getElementById('lang-btn');
-    const langMenu = document.getElementById('lang-menu');
-    const langOptions = langMenu.querySelectorAll('.lang-option');
 
-    function setLangMenuOpen(open) {
-      langMenu.hidden = !open;
-      langBtn.setAttribute('aria-expanded', String(open));
+    const comingSoonModal = document.getElementById('coming-soon-modal');
+    const modalConfirmBtn = document.getElementById('modal-confirm-btn');
+
+    function closeComingSoonModal() {
+      comingSoonModal.hidden = true;
     }
 
-    langBtn.addEventListener('click', (event) => {
-      event.stopPropagation();
-      setLangMenuOpen(langMenu.hidden);
-    });
-
-    langOptions.forEach((option) => {
-      option.addEventListener('click', () => {
-        langBtn.textContent = option.textContent;
-        langOptions.forEach((item) => {
-          item.setAttribute('aria-selected', String(item === option));
-        });
-        setLangMenuOpen(false);
+    document.querySelectorAll('.menu-btn').forEach((button) => {
+      button.addEventListener('click', () => {
+        comingSoonModal.hidden = false;
+        modalConfirmBtn.focus();
       });
     });
 
-    document.addEventListener('click', (event) => {
-      if (!langMenu.hidden && !event.target.closest('.lang-switcher')) {
-        setLangMenuOpen(false);
+    modalConfirmBtn.addEventListener('click', closeComingSoonModal);
+
+    comingSoonModal.addEventListener('click', (event) => {
+      if (event.target === comingSoonModal) {
+        closeComingSoonModal();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !comingSoonModal.hidden) {
+        closeComingSoonModal();
       }
     });
   </script>
+  <script src="assets/js/i18n.js"></script>
 </body>
 </html>
