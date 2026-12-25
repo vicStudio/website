@@ -10,6 +10,84 @@
 <body>
   <main class="page">
     <h1 class="title">hello Ian!</h1>
+    <div class="view" id="view-home">
+      <section class="card" aria-label="SJ Bus 傻鸡巴士">
+        <div class="card-logo" aria-hidden="true">SJ</div>
+        <div class="card-body">
+          <p class="card-name">SJ Bus</p>
+          <p class="card-desc">傻鸡巴士</p>
+        </div>
+        <button class="card-arrow" id="enter-btn" type="button" aria-label="进入 SJ Bus">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 5 13 12 6 19" />
+            <polyline points="13 5 20 12 13 19" />
+          </svg>
+        </button>
+      </section>
+    </div>
+    <div class="view" id="view-menu" hidden>
+      <section class="card menu-card" aria-label="SJ Bus 导航">
+        <div class="menu-header">
+          <button class="back-btn" id="back-btn" type="button" aria-label="返回">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 5 8 12 15 19" />
+            </svg>
+          </button>
+          <div class="lang-switcher">
+            <button class="lang-btn" id="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="切换语言">简体中文</button>
+            <div class="lang-menu" id="lang-menu" role="listbox" hidden>
+              <button class="lang-option" type="button" role="option" aria-selected="true">简体中文</button>
+              <button class="lang-option" type="button" role="option" aria-selected="false">繁体中文</button>
+              <button class="lang-option" type="button" role="option" aria-selected="false">English</button>
+            </div>
+          </div>
+        </div>
+        <button class="menu-btn" type="button">线路图</button>
+        <button class="menu-btn" type="button">站点信息</button>
+        <button class="menu-btn" type="button">巴士路线</button>
+      </section>
+    </div>
   </main>
+  <script>
+    const homeView = document.getElementById('view-home');
+    const menuView = document.getElementById('view-menu');
+    document.getElementById('enter-btn').addEventListener('click', () => {
+      homeView.hidden = true;
+      menuView.hidden = false;
+    });
+    document.getElementById('back-btn').addEventListener('click', () => {
+      menuView.hidden = true;
+      homeView.hidden = false;
+    });
+    const langBtn = document.getElementById('lang-btn');
+    const langMenu = document.getElementById('lang-menu');
+    const langOptions = langMenu.querySelectorAll('.lang-option');
+
+    function setLangMenuOpen(open) {
+      langMenu.hidden = !open;
+      langBtn.setAttribute('aria-expanded', String(open));
+    }
+
+    langBtn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      setLangMenuOpen(langMenu.hidden);
+    });
+
+    langOptions.forEach((option) => {
+      option.addEventListener('click', () => {
+        langBtn.textContent = option.textContent;
+        langOptions.forEach((item) => {
+          item.setAttribute('aria-selected', String(item === option));
+        });
+        setLangMenuOpen(false);
+      });
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!langMenu.hidden && !event.target.closest('.lang-switcher')) {
+        setLangMenuOpen(false);
+      }
+    });
+  </script>
 </body>
 </html>
