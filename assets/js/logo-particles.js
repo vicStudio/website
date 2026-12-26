@@ -22,12 +22,17 @@
     repelRadius: 34,
     repelStrength: 2.2,
     burstSpeed: 2.4,
+    // 触摸按住越久打散能量越高，松手后能量衰减、弹簧变软，恢复时间随之变长
+    chargeFillMs: 1600,
+    chargeDecayMs: 2600,
+    maxRepelRadiusBoost: 0.6,
+    maxRepelStrengthBoost: 1.5,
+    maxSpringSlowdown: 0.7,
     millisPerFrame: 1000 / 60,
     maxDevicePixelRatio: 3,
   };
 
   const MAX_SPEED_SQ = CONFIG.maxSpeed * CONFIG.maxSpeed;
-  const REPEL_RADIUS_SQ = CONFIG.repelRadius * CONFIG.repelRadius;
 
   const logo = document.querySelector(LOGO_SELECTOR);
   if (!logo) {
@@ -57,6 +62,7 @@
 
   const pointer = { x: 0, y: 0, active: false };
   let activeTouchId = null;
+  let charge = 0;
 
   function clamp(value, min, max) {
     return Math.min(Math.max(value, min), max);
@@ -168,6 +174,17 @@
     const scale = clamp(deltaMs / CONFIG.millisPerFrame, 0.25, 2);
     const friction = Math.pow(CONFIG.damping, scale);
 
+    if (activeTouchId !== null) {
+      charge = Math.min(1, charge + deltaMs / CONFIG.chargeFillMs);
+    } else if (charge > 0) {
+      charge = Math.max(0, charge - deltaMs / CONFIG.chargeDecayMs);
+    }
+
+    const springStiffness = CONFIG.springStiffness * (1 - charge * CONFIG.maxSpringSlowdown);
+    const repelRadius = CONFIG.repelRadius * (1 + charge * CONFIG.maxRepelRadiusBoost);
+    const repelStrength = CONFIG.repelStrength * (1 + charge * CONFIG.maxRepelStrengthBoost);
+    const repelRadiusSq = repelRadius * repelRadius;
+
     context.clearRect(0, 0, width, height);
     context.fillStyle = particleColor;
 
@@ -178,16 +195,16 @@
         Math.cos(elapsed * CONFIG.breathingSpeed * 0.86 + particle.phase * 1.31) *
         CONFIG.breathingAmplitude;
 
-      let ax = (particle.homeX + breathX - particle.x) * CONFIG.springStiffness;
-      let ay = (particle.homeY + breathY - particle.y) * CONFIG.springStiffness;
+      let ax = (particle.homeX + breathX - particle.x) * springStiffness;
+      let ay = (particle.homeY + breathY - particle.y) * springStiffness;
 
       if (pointer.active) {
         const dx = particle.x - pointer.x;
         const dy = particle.y - pointer.y;
         const distanceSq = dx * dx + dy * dy;
-        if (distanceSq < REPEL_RADIUS_SQ && distanceSq > 0.0001) {
+        if (distanceSq < repelRadiusSq && distanceSq > 0.0001) {
           const distance = Math.sqrt(distanceSq);
-          const force = (1 - distance / CONFIG.repelRadius) * CONFIG.repelStrength;
+          const force = (1 - distance / repelRadius) * repelStrength;
           ax += (dx / distance) * force;
           ay += (dy / distance) * force;
         }
@@ -285,6 +302,7 @@
     stopLoop();
     pointer.active = false;
     activeTouchId = null;
+    charge = 0;
     if (setupCanvas()) {
       refreshColor();
       renderStatic();
