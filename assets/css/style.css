@@ -59,8 +59,6 @@ body {
   max-width: var(--app-max-width);
   min-height: 100vh;
   min-height: 100dvh;
-  padding: calc(var(--safe-top) + 28px) calc(var(--safe-right) + 20px)
-    calc(var(--safe-bottom) + 28px) calc(var(--safe-left) + 20px);
   text-align: left;
 }
 
@@ -77,19 +75,11 @@ body {
   }
 }
 
-.title {
-  font-size: clamp(1.75rem, 9vw, 2.25rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
 .view {
   display: flex;
   flex: 1;
   flex-direction: column;
-  justify-content: center;
   width: 100%;
-  padding-block: 24px;
   animation: view-enter 0.24s ease;
 }
 
@@ -110,12 +100,14 @@ body {
 
 .card {
   display: flex;
+  flex: 1;
   align-items: center;
   gap: 16px;
   width: 100%;
-  padding: 20px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 20px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: calc(var(--safe-top) + 28px) calc(var(--safe-right) + 20px)
+    calc(var(--safe-bottom) + 28px) calc(var(--safe-left) + 20px);
   color: inherit;
   text-align: left;
 }
@@ -241,7 +233,6 @@ body {
   align-items: stretch;
   gap: 12px;
   width: 100%;
-  padding: 20px;
 }
 
 .menu-btn {
