@@ -56,6 +56,7 @@
   let isVisible = true;
 
   const pointer = { x: 0, y: 0, active: false };
+  let activeTouchId = null;
 
   function clamp(value, min, max) {
     return Math.min(Math.max(value, min), max);
@@ -283,6 +284,7 @@
     isActive = false;
     stopLoop();
     pointer.active = false;
+    activeTouchId = null;
     if (setupCanvas()) {
       refreshColor();
       renderStatic();
@@ -314,6 +316,7 @@
     pointer.active = true;
   }
 
+  // 桌面端：鼠标悬停排斥，进入时爆散
   logo.addEventListener('pointerenter', (event) => {
     if (event.pointerType === 'touch' || !isActive) {
       return;
@@ -323,15 +326,47 @@
   });
 
   logo.addEventListener('pointermove', (event) => {
-    if (event.pointerType === 'touch' || !isActive) {
+    if (!isActive) {
+      return;
+    }
+    if (event.pointerType === 'touch') {
+      if (event.pointerId !== activeTouchId) {
+        return;
+      }
+      updatePointer(event);
       return;
     }
     updatePointer(event);
   });
 
-  logo.addEventListener('pointerleave', () => {
+  logo.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'touch') {
+      return;
+    }
     pointer.active = false;
   });
+
+  // 移动端：手指按下时爆散一次，按住滑动期间持续排斥
+  logo.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'touch' || !isActive || activeTouchId !== null) {
+      return;
+    }
+    activeTouchId = event.pointerId;
+    logo.setPointerCapture(event.pointerId);
+    updatePointer(event);
+    scatterParticles(pointer.x, pointer.y);
+  });
+
+  function releaseTouch(event) {
+    if (event.pointerId !== activeTouchId) {
+      return;
+    }
+    activeTouchId = null;
+    pointer.active = false;
+  }
+
+  logo.addEventListener('pointerup', releaseTouch);
+  logo.addEventListener('pointercancel', releaseTouch);
 
   window.addEventListener('resize', () => {
     if (!logo.classList.contains(READY_CLASS)) {
