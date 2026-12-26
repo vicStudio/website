@@ -9,6 +9,10 @@ const LANG_NAMES = {
 
 const TRANSLATIONS = {
   'zh-CN': {
+    pageDescription: '傻鸡巴士',
+    cardAria: 'SJ Bus 傻鸡巴士',
+    cardAuthor: 'Created by 10-year-old Ian',
+    enterAria: '进入 SJ Bus',
     navLabel: 'SJ Bus 导航',
     routeMap: '线路图',
     stationInfo: '站点信息',
@@ -20,6 +24,10 @@ const TRANSLATIONS = {
     modalConfirm: '确定',
   },
   'zh-TW': {
+    pageDescription: '傻雞巴士',
+    cardAria: 'SJ Bus 傻雞巴士',
+    cardAuthor: 'Created by 10-year-old Ian',
+    enterAria: '進入 SJ Bus',
     navLabel: 'SJ Bus 導航',
     routeMap: '路線圖',
     stationInfo: '站點資訊',
@@ -31,6 +39,10 @@ const TRANSLATIONS = {
     modalConfirm: '確定',
   },
   en: {
+    pageDescription: 'SJ Bus',
+    cardAria: 'SJ Bus',
+    cardAuthor: 'Created by 10-year-old Ian',
+    enterAria: 'Enter SJ Bus',
     navLabel: 'SJ Bus Navigation',
     routeMap: 'Route Map',
     stationInfo: 'Station Info',
@@ -77,6 +89,7 @@ function applyLanguage(lang) {
   const dict = TRANSLATIONS[activeLang];
 
   document.documentElement.lang = activeLang;
+  document.querySelector('meta[name="description"]')?.setAttribute('content', dict.pageDescription);
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.dataset.i18n;
