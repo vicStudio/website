@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ComingSoonCard from '../components/ComingSoonCard.astro';
+
+const title = '线路图｜傻鸡巴士 SJ Bus';
+const description = '傻鸡巴士（SJ Bus）线路图页面，正在建设中。';
+---
+
+<BaseLayout title={title} description={description} path="routes/" pageId="routes">
+  <ComingSoonCard title="线路图" titleKey="routeMap" />
+</BaseLayout>

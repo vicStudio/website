@@ -1,0 +1,25 @@
+---
+const base = import.meta.env.BASE_URL;
+
+const MENU_ITEMS = [
+  { href: `${base}routes/`, key: 'routeMap', label: '线路图' },
+  { href: `${base}stations/`, key: 'stationInfo', label: '站点信息' },
+  { href: `${base}bus/`, key: 'busRoutes', label: '巴士路线' },
+  { href: `${base}about/`, key: 'aboutUs', label: '关于我们' },
+] as const;
+---
+
+<div class="view" id="view-menu">
+  <section class="card menu-card" aria-label="SJ Bus 导航" data-i18n-aria-label="navLabel">
+    <div class="menu-header">
+      <a class="back-btn" href={base} aria-label="返回" data-i18n-aria-label="back">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 5 8 12 15 19" />
+        </svg>
+      </a>
+    </div>
+    {MENU_ITEMS.map((item) => (
+      <a class="menu-btn" href={item.href} data-i18n={item.key}>{item.label}</a>
+    ))}
+  </section>
+</div>

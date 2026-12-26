@@ -1,0 +1,24 @@
+---
+const base = import.meta.env.BASE_URL;
+---
+
+<div class="view" id="view-home">
+  <section class="card" aria-label="SJ Bus 傻鸡巴士" data-i18n-aria-label="cardAria">
+    <div class="card-logo" aria-hidden="true">
+      <span class="card-logo-fallback">SJ</span>
+      <canvas class="card-logo-canvas"></canvas>
+    </div>
+    <div class="card-body">
+      <h1 class="card-name">傻鸡巴士</h1>
+      <p class="card-desc">SJ Bus</p>
+    </div>
+    <p class="sr-only" data-i18n="cardIntro">傻鸡巴士（SJ Bus）是涵盖线路图、站点信息、巴士路线与关于我们的巴士主题小站，支持简体中文、繁體中文与 English。</p>
+    <a class="card-arrow" href={`${base}menu/`} aria-label="进入 SJ Bus" data-i18n-aria-label="enterAria">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 5 13 12 6 19" />
+        <polyline points="13 5 20 12 13 19" />
+      </svg>
+    </a>
+    <p class="card-author" data-i18n="cardAuthor">Created by 10-year-old Ian</p>
+  </section>
+</div>

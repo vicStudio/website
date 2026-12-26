@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeCard from '../components/HomeCard.astro';
+
+const base = import.meta.env.BASE_URL;
+const title = '傻鸡巴士 SJ Bus｜线路图 · 站点信息 · 巴士路线';
+const description = '傻鸡巴士（SJ Bus）是由 10 岁的 Ian 制作的巴士主题小站，提供线路图、站点信息、巴士路线与关于我们等内容，支持简体中文、繁體中文与 English。';
+---
+
+<BaseLayout title={title} description={description} pageId="home" includeWebsiteSchema>
+  <HomeCard />
+  <Fragment slot="scripts">
+    <script is:inline src={`${base}assets/js/logo-art.js`}></script>
+    <script is:inline src={`${base}assets/js/logo-particles.js`}></script>
+  </Fragment>
+</BaseLayout>

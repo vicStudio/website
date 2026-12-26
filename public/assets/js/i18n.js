@@ -22,7 +22,6 @@ const TRANSLATIONS = {
     back: '返回',
     switchLang: '切换语言',
     comingSoon: '功能开发中，敬请期待',
-    modalConfirm: '确定',
   },
   'zh-TW': {
     pageDescription: '傻雞巴士（SJ Bus）是由 10 歲的 Ian 製作的巴士主題小站，提供路線圖、站點資訊、巴士路線與關於我們等內容，支援簡體中文、繁體中文與 English。',
@@ -38,7 +37,6 @@ const TRANSLATIONS = {
     back: '返回',
     switchLang: '切換語言',
     comingSoon: '功能開發中，敬請期待',
-    modalConfirm: '確定',
   },
   en: {
     pageDescription: 'SJ Bus is a bus-themed mini site made by 10-year-old Ian, featuring a route map, station info, bus routes and an about page. Available in Simplified Chinese, Traditional Chinese and English.',
@@ -54,7 +52,6 @@ const TRANSLATIONS = {
     back: 'Back',
     switchLang: 'Switch Language',
     comingSoon: 'Coming soon, stay tuned',
-    modalConfirm: 'OK',
   },
 };
 
@@ -92,7 +89,10 @@ function applyLanguage(lang) {
   const dict = TRANSLATIONS[activeLang];
 
   document.documentElement.lang = activeLang;
-  document.querySelector('meta[name="description"]')?.setAttribute('content', dict.pageDescription);
+  // 仅首页的元描述随语言切换，其余页面保留各自独立的静态描述
+  if (document.body.dataset.page === 'home') {
+    document.querySelector('meta[name="description"]')?.setAttribute('content', dict.pageDescription);
+  }
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.dataset.i18n;

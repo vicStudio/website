@@ -1,0 +1,85 @@
+---
+import LangSwitcher from '../components/LangSwitcher.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /** 相对 base 的页面路径，如 "menu/"，首页留空 */
+  path?: string;
+  /** 用于标记页面身份，供 i18n 脚本按页面更新元信息 */
+  pageId: string;
+  /** 是否输出 WebSite 结构化数据，仅首页需要 */
+  includeWebsiteSchema?: boolean;
+}
+
+const {
+  title,
+  description,
+  path = '',
+  pageId,
+  includeWebsiteSchema = false,
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+const canonical = new URL(`${base}${path}`, Astro.site).href;
+const ogImage = new URL(`${base}assets/og-image.png`, Astro.site).href;
+const SITE_NAME = '傻鸡巴士 SJ Bus';
+---
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+  <meta name="description" content={description}>
+  <title>{title}</title>
+  <link rel="canonical" href={canonical}>
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content={SITE_NAME}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={ogImage}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={title}>
+  <meta name="twitter:description" content={description}>
+  <meta name="twitter:image" content={ogImage}>
+  <link rel="icon" href={`${base}assets/favicon.svg`} type="image/svg+xml">
+  <link rel="apple-touch-icon" href={`${base}assets/apple-touch-icon.png`}>
+  {includeWebsiteSchema && (
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "傻鸡巴士 SJ Bus",
+        "alternateName": ["傻鸡巴士", "SJ Bus"],
+        "url": "https://vicstudio.github.io/website/",
+        "description": "傻鸡巴士（SJ Bus）是由 10 岁的 Ian 制作的巴士主题小站，提供线路图、站点信息、巴士路线与关于我们等内容，支持简体中文、繁體中文与 English。",
+        "inLanguage": "zh-CN",
+        "image": "https://vicstudio.github.io/website/assets/og-image.png",
+        "author": {
+          "@type": "Person",
+          "name": "Ian"
+        }
+      }
+    </script>
+  )}
+  <link rel="stylesheet" href={`${base}assets/css/style.css`}>
+</head>
+<body data-page={pageId}>
+  <main class="page">
+    <LangSwitcher />
+    <slot />
+  </main>
+  <script is:inline src={`${base}assets/js/i18n.js`}></script>
+  <slot name="scripts" />
+</body>
+</html>

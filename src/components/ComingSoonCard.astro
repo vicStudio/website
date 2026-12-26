@@ -1,0 +1,27 @@
+---
+interface Props {
+  /** 页面标题的默认中文文案 */
+  title: string;
+  /** i18n 词典中对应的标题 key */
+  titleKey: string;
+}
+
+const { title, titleKey } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<div class="view">
+  <section class="card placeholder-card" aria-label={title} data-i18n-aria-label={titleKey}>
+    <div class="menu-header">
+      <a class="back-btn" href={`${base}menu/`} aria-label="返回" data-i18n-aria-label="back">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 5 8 12 15 19" />
+        </svg>
+      </a>
+    </div>
+    <div class="placeholder-body">
+      <h1 class="placeholder-title" data-i18n={titleKey}>{title}</h1>
+      <p class="placeholder-text" data-i18n="comingSoon">功能开发中，敬请期待</p>
+    </div>
+  </section>
+</div>
