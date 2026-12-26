@@ -2,12 +2,11 @@
   'use strict';
 
   const LOGO_SELECTOR = '.card-logo';
-  const FALLBACK_SELECTOR = '.card-logo-fallback';
   const CANVAS_SELECTOR = '.card-logo-canvas';
-  const ACTIVE_CLASS = 'is-particle';
+  const READY_CLASS = 'is-ready';
 
   const CONFIG = {
-    text: 'SJ',
+    samplingColor: '#000000',
     sampleScale: 4,
     sampleStep: 1.5,
     minParticleRadius: 0.7,
@@ -35,10 +34,10 @@
     return;
   }
 
-  const fallback = logo.querySelector(FALLBACK_SELECTOR);
   const canvas = logo.querySelector(CANVAS_SELECTOR);
   const context = canvas ? canvas.getContext('2d') : null;
-  if (!fallback || !canvas || !context) {
+  const logoArt = window.LogoArt;
+  if (!canvas || !context || !logoArt) {
     return;
   }
 
@@ -84,7 +83,7 @@
     particleColor = window.getComputedStyle(logo).color;
   }
 
-  // 超采样离屏渲染文字并采样像素，得到更贴近字形轮廓的粒子阵型
+  // 超采样离屏渲染 logo 图形并采样像素，得到贴合描边轮廓的粒子阵型
   function sampleTargets() {
     const scale = CONFIG.sampleScale;
     const offscreen = document.createElement('canvas');
@@ -95,21 +94,8 @@
       return [];
     }
 
-    const fallbackStyle = window.getComputedStyle(fallback);
     offCtx.scale(scale, scale);
-    offCtx.font = `${fallbackStyle.fontWeight} ${fallbackStyle.fontSize} ${fallbackStyle.fontFamily}`;
-    offCtx.textAlign = 'center';
-    offCtx.textBaseline = 'alphabetic';
-    if ('letterSpacing' in offCtx && fallbackStyle.letterSpacing !== 'normal') {
-      offCtx.letterSpacing = fallbackStyle.letterSpacing;
-    }
-
-    // 用字形实际包围盒居中，与 flex 居中效果对齐
-    const metrics = offCtx.measureText(CONFIG.text);
-    const baselineY =
-      height / 2 + (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2;
-    offCtx.fillStyle = '#000000';
-    offCtx.fillText(CONFIG.text, width / 2, baselineY);
+    logoArt.draw(offCtx, width, height, CONFIG.samplingColor);
 
     const { data } = offCtx.getImageData(0, 0, offscreen.width, offscreen.height);
     const targets = [];
@@ -277,22 +263,31 @@
     }
   }
 
+  // 静态展示：直接绘制 logo 图形（减弱动效时使用）
+  function renderStatic() {
+    context.clearRect(0, 0, width, height);
+    logoArt.draw(context, width, height, particleColor);
+  }
+
   function enable() {
     if (isActive || !setupCanvas()) {
       return;
     }
     refreshColor();
     createParticles();
-    logo.classList.add(ACTIVE_CLASS);
+    logo.classList.add(READY_CLASS);
     isActive = true;
   }
 
   function disable() {
     isActive = false;
     stopLoop();
-    logo.classList.remove(ACTIVE_CLASS);
-    context.clearRect(0, 0, width, height);
     pointer.active = false;
+    if (setupCanvas()) {
+      refreshColor();
+      renderStatic();
+      logo.classList.add(READY_CLASS);
+    }
   }
 
   function sync() {
@@ -339,7 +334,7 @@
   });
 
   window.addEventListener('resize', () => {
-    if (!isActive) {
+    if (!logo.classList.contains(READY_CLASS)) {
       return;
     }
     const prevWidth = width;
@@ -347,13 +342,23 @@
     if (!setupCanvas()) {
       return;
     }
-    if (width !== prevWidth || height !== prevHeight) {
-      createParticles();
-    }
     refreshColor();
+    const sizeChanged = width !== prevWidth || height !== prevHeight;
+    if (isActive) {
+      if (sizeChanged) {
+        createParticles();
+      }
+      return;
+    }
+    renderStatic();
   });
 
-  colorSchemeQuery.addEventListener('change', refreshColor);
+  colorSchemeQuery.addEventListener('change', () => {
+    refreshColor();
+    if (!isActive && logo.classList.contains(READY_CLASS)) {
+      renderStatic();
+    }
+  });
   motionQuery.addEventListener('change', sync);
 
   // 首页隐藏时不空转动画循环

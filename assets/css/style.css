@@ -298,11 +298,11 @@ body {
   pointer-events: none;
 }
 
-.card-logo.is-particle .card-logo-canvas {
+.card-logo.is-ready .card-logo-canvas {
   visibility: visible;
 }
 
-.card-logo.is-particle .card-logo-fallback {
+.card-logo.is-ready .card-logo-fallback {
   visibility: hidden;
 }
 
