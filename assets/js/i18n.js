@@ -9,8 +9,9 @@ const LANG_NAMES = {
 
 const TRANSLATIONS = {
   'zh-CN': {
-    pageDescription: '傻鸡巴士',
+    pageDescription: '傻鸡巴士（SJ Bus）是由 10 岁的 Ian 制作的巴士主题小站，提供线路图、站点信息、巴士路线与关于我们等内容，支持简体中文、繁體中文与 English。',
     cardAria: 'SJ Bus 傻鸡巴士',
+    cardIntro: '傻鸡巴士（SJ Bus）是涵盖线路图、站点信息、巴士路线与关于我们的巴士主题小站，支持简体中文、繁體中文与 English。',
     cardAuthor: 'Created by 10-year-old Ian',
     enterAria: '进入 SJ Bus',
     navLabel: 'SJ Bus 导航',
@@ -24,8 +25,9 @@ const TRANSLATIONS = {
     modalConfirm: '确定',
   },
   'zh-TW': {
-    pageDescription: '傻雞巴士',
+    pageDescription: '傻雞巴士（SJ Bus）是由 10 歲的 Ian 製作的巴士主題小站，提供路線圖、站點資訊、巴士路線與關於我們等內容，支援簡體中文、繁體中文與 English。',
     cardAria: 'SJ Bus 傻雞巴士',
+    cardIntro: '傻雞巴士（SJ Bus）是涵蓋路線圖、站點資訊、巴士路線與關於我們的巴士主題小站，支援簡體中文、繁體中文與 English。',
     cardAuthor: 'Created by 10-year-old Ian',
     enterAria: '進入 SJ Bus',
     navLabel: 'SJ Bus 導航',
@@ -39,8 +41,9 @@ const TRANSLATIONS = {
     modalConfirm: '確定',
   },
   en: {
-    pageDescription: 'SJ Bus',
+    pageDescription: 'SJ Bus is a bus-themed mini site made by 10-year-old Ian, featuring a route map, station info, bus routes and an about page. Available in Simplified Chinese, Traditional Chinese and English.',
     cardAria: 'SJ Bus',
+    cardIntro: 'SJ Bus is a bus-themed mini site covering the route map, station info, bus routes and about us, available in Simplified Chinese, Traditional Chinese and English.',
     cardAuthor: 'Created by 10-year-old Ian',
     enterAria: 'Enter SJ Bus',
     navLabel: 'SJ Bus Navigation',
@@ -106,8 +109,13 @@ function applyLanguage(lang) {
   });
 
   langBtn.textContent = LANG_NAMES[activeLang];
+  langBtn.setAttribute('aria-label', `${dict.switchLang}: ${LANG_NAMES[activeLang]}`);
   langOptions.forEach((option) => {
-    option.setAttribute('aria-selected', String(option.dataset.lang === activeLang));
+    if (option.dataset.lang === activeLang) {
+      option.setAttribute('aria-current', 'true');
+    } else {
+      option.removeAttribute('aria-current');
+    }
   });
 }
 
@@ -118,6 +126,7 @@ function selectLanguage(lang) {
   applyLanguage(lang);
   storeLang(lang);
   setLangMenuOpen(false);
+  langBtn.focus();
 }
 
 langBtn.addEventListener('click', (event) => {
@@ -134,6 +143,13 @@ langOptions.forEach((option) => {
 document.addEventListener('click', (event) => {
   if (!langMenu.hidden && !event.target.closest('.lang-switcher')) {
     setLangMenuOpen(false);
+  }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !langMenu.hidden) {
+    setLangMenuOpen(false);
+    langBtn.focus();
   }
 });
 

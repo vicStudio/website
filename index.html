@@ -5,18 +5,53 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
-  <meta name="description" content="傻鸡巴士">
-  <title>傻鸡巴士 SJ Bus</title>
+  <meta name="description" content="傻鸡巴士（SJ Bus）是由 10 岁的 Ian 制作的巴士主题小站，提供线路图、站点信息、巴士路线与关于我们等内容，支持简体中文、繁體中文与 English。">
+  <title>傻鸡巴士 SJ Bus｜线路图 · 站点信息 · 巴士路线</title>
+  <link rel="canonical" href="https://vicstudio.github.io/website/">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="傻鸡巴士 SJ Bus">
+  <meta property="og:title" content="傻鸡巴士 SJ Bus｜线路图 · 站点信息 · 巴士路线">
+  <meta property="og:description" content="傻鸡巴士（SJ Bus）是由 10 岁的 Ian 制作的巴士主题小站，提供线路图、站点信息、巴士路线与关于我们等内容，支持简体中文、繁體中文与 English。">
+  <meta property="og:url" content="https://vicstudio.github.io/website/">
+  <meta property="og:image" content="https://vicstudio.github.io/website/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="傻鸡巴士 SJ Bus｜线路图 · 站点信息 · 巴士路线">
+  <meta name="twitter:description" content="傻鸡巴士（SJ Bus）是由 10 岁的 Ian 制作的巴士主题小站，提供线路图、站点信息、巴士路线与关于我们等内容，支持简体中文、繁體中文与 English。">
+  <meta name="twitter:image" content="https://vicstudio.github.io/website/assets/og-image.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "傻鸡巴士 SJ Bus",
+      "alternateName": ["傻鸡巴士", "SJ Bus"],
+      "url": "https://vicstudio.github.io/website/",
+      "description": "傻鸡巴士（SJ Bus）是由 10 岁的 Ian 制作的巴士主题小站，提供线路图、站点信息、巴士路线与关于我们等内容，支持简体中文、繁體中文与 English。",
+      "inLanguage": "zh-CN",
+      "image": "https://vicstudio.github.io/website/assets/og-image.png",
+      "author": {
+        "@type": "Person",
+        "name": "Ian"
+      }
+    }
+  </script>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
   <main class="page">
     <div class="lang-switcher">
-      <button class="lang-btn" id="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="切换语言" data-i18n-aria-label="switchLang">简体中文</button>
-      <div class="lang-menu" id="lang-menu" role="listbox" hidden>
-        <button class="lang-option" type="button" role="option" data-lang="zh-CN" aria-selected="true">简体中文</button>
-        <button class="lang-option" type="button" role="option" data-lang="zh-TW" aria-selected="false">繁體中文</button>
-        <button class="lang-option" type="button" role="option" data-lang="en" aria-selected="false">English</button>
+      <button class="lang-btn" id="lang-btn" type="button" aria-expanded="false" aria-controls="lang-menu" aria-label="切换语言: 简体中文">简体中文</button>
+      <div class="lang-menu" id="lang-menu" hidden>
+        <button class="lang-option" type="button" data-lang="zh-CN" aria-current="true">简体中文</button>
+        <button class="lang-option" type="button" data-lang="zh-TW">繁體中文</button>
+        <button class="lang-option" type="button" data-lang="en">English</button>
       </div>
     </div>
     <div class="view" id="view-home">
@@ -26,9 +61,10 @@
           <canvas class="card-logo-canvas"></canvas>
         </div>
         <div class="card-body">
-          <p class="card-name">傻鸡巴士</p>
+          <h1 class="card-name">傻鸡巴士</h1>
           <p class="card-desc">SJ Bus</p>
         </div>
+        <p class="sr-only" data-i18n="cardIntro">傻鸡巴士（SJ Bus）是涵盖线路图、站点信息、巴士路线与关于我们的巴士主题小站，支持简体中文、繁體中文与 English。</p>
         <button class="card-arrow" id="enter-btn" type="button" aria-label="进入 SJ Bus" data-i18n-aria-label="enterAria">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 5 13 12 6 19" />
@@ -53,6 +89,7 @@
         <button class="menu-btn" type="button" data-i18n="aboutUs">关于我们</button>
       </section>
     </div>
+    <p class="sr-only" id="sr-status" role="status" aria-live="polite" aria-atomic="true"></p>
   </main>
   <div class="modal" id="coming-soon-modal" role="dialog" aria-modal="true" aria-labelledby="coming-soon-text" hidden>
     <div class="modal-content">
@@ -61,28 +98,55 @@
     </div>
   </div>
   <script>
+    const pageEl = document.querySelector('.page');
     const homeView = document.getElementById('view-home');
     const menuView = document.getElementById('view-menu');
-    document.getElementById('enter-btn').addEventListener('click', () => {
-      homeView.hidden = true;
-      menuView.hidden = false;
+    const enterBtn = document.getElementById('enter-btn');
+    const backBtn = document.getElementById('back-btn');
+    const srStatus = document.getElementById('sr-status');
+
+    // 切换视图后焦点随可见内容迁移，并通过 live region 播报当前所在区域
+    function showView(fromView, toView, focusTarget) {
+      fromView.hidden = true;
+      toView.hidden = false;
+      focusTarget.focus();
+      srStatus.textContent = toView.querySelector('.card').getAttribute('aria-label') ?? '';
+    }
+
+    enterBtn.addEventListener('click', () => {
+      showView(homeView, menuView, backBtn);
     });
-    document.getElementById('back-btn').addEventListener('click', () => {
-      menuView.hidden = true;
-      homeView.hidden = false;
+
+    backBtn.addEventListener('click', () => {
+      showView(menuView, homeView, enterBtn);
     });
 
     const comingSoonModal = document.getElementById('coming-soon-modal');
     const modalConfirmBtn = document.getElementById('modal-confirm-btn');
+    let modalTrigger = null;
+
+    function openComingSoonModal(trigger) {
+      modalTrigger = trigger;
+      comingSoonModal.hidden = false;
+      pageEl.inert = true;
+      modalConfirmBtn.focus();
+    }
 
     function closeComingSoonModal() {
+      if (comingSoonModal.hidden) {
+        return;
+      }
       comingSoonModal.hidden = true;
+      pageEl.inert = false;
+      if (modalTrigger) {
+        modalTrigger.focus();
+        modalTrigger = null;
+      }
     }
 
     document.querySelectorAll('.menu-btn').forEach((button) => {
       button.addEventListener('click', () => {
-        comingSoonModal.hidden = false;
-        modalConfirmBtn.focus();
+        openComingSoonModal(button);
       });
     });
 
@@ -95,8 +159,17 @@
     });
 
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !comingSoonModal.hidden) {
+      if (comingSoonModal.hidden) {
+        return;
+      }
+      if (event.key === 'Escape') {
         closeComingSoonModal();
+        return;
+      }
+      // 弹窗内仅有一个可聚焦控件，Tab 时将焦点固定在确认按钮上
+      if (event.key === 'Tab') {
+        event.preventDefault();
+        modalConfirmBtn.focus();
       }
     });
   </script>
