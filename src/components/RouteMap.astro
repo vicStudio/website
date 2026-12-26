@@ -20,9 +20,9 @@ const base = import.meta.env.BASE_URL;
         <!-- 未开通路段 -->
         <path class="route-line route-line--unopened" data-routes="unopened" d="M 148 294 H 70 A 24 24 0 0 0 46 318 V 394" />
         <!-- A 线 -->
-        <path class="route-line route-line--a" data-routes="a" d="M 259 30 V 190" pathLength="1" />
+        <path class="route-line route-line--a" data-routes="a" d="M 259 30 V 258 A 36 36 0 0 1 223 294 H 148" pathLength="1" />
         <!-- 夜 1 路 -->
-        <path class="route-line route-line--night" data-routes="night" d="M 259 190 V 270 A 24 24 0 0 1 235 294 H 148" pathLength="1" />
+        <path class="route-line route-line--night" data-routes="night" d="M 264 190 V 258 A 41 41 0 0 1 223 299 H 148" pathLength="1" />
 
         <!-- A 线标识 -->
         <g class="line-badge line-badge--a" data-routes="a" aria-hidden="true">
@@ -32,8 +32,8 @@ const base = import.meta.env.BASE_URL;
 
         <!-- 夜 1 路标识 -->
         <g class="line-badge line-badge--night" data-routes="night" aria-hidden="true">
-          <circle cx="276" cy="294" r="23" />
-          <text x="276" y="305">1</text>
+          <circle cx="274" cy="298" r="23" />
+          <text x="274" y="309">1</text>
         </g>
 
         <!-- 架子 -->
@@ -59,7 +59,7 @@ const base = import.meta.env.BASE_URL;
         </g>
 
         <!-- 房间B总站（换乘） -->
-        <g class="station" data-station="bedroomTerminal" data-routes="night unopened" role="button" tabindex="0" aria-pressed="false" aria-label="房间B总站" data-i18n-aria-label="bedroomTerminal">
+        <g class="station" data-station="bedroomTerminal" data-routes="a night unopened" role="button" tabindex="0" aria-pressed="false" aria-label="房间B总站" data-i18n-aria-label="bedroomTerminal">
           <circle class="station-hit" cx="148" cy="294" r="24" />
           <g transform="translate(148 294)">
             <g class="station-change">
@@ -113,10 +113,11 @@ const base = import.meta.env.BASE_URL;
       <div class="station-panel-body" data-panel="bedroomTerminal" hidden>
         <p class="station-panel-name"><span data-i18n="bedroomTerminal">房间B总站</span><span class="station-panel-sub" data-i18n="bedroomTerminalSub">Bedroom B Terminal</span></p>
         <div class="station-panel-tags">
+          <span class="tag tag--a" data-i18n="tagLineA">A 线</span>
           <span class="tag tag--night" data-i18n="tagNight">夜 1 路</span>
           <span class="tag" data-i18n="tagChange">换乘</span>
         </div>
-        <p class="station-panel-desc" data-i18n="bedroomTerminalDesc">夜 1 路终点站，站外连接暂缓开通路段。</p>
+        <p class="station-panel-desc" data-i18n="bedroomTerminalDesc">A 线与夜 1 路终点站，站外连接暂缓开通路段。</p>
       </div>
 
       <div class="station-panel-body" data-panel="school" hidden>
