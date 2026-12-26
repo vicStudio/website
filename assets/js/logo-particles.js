@@ -326,14 +326,7 @@
   });
 
   logo.addEventListener('pointermove', (event) => {
-    if (!isActive) {
-      return;
-    }
-    if (event.pointerType === 'touch') {
-      if (event.pointerId !== activeTouchId) {
-        return;
-      }
-      updatePointer(event);
+    if (event.pointerType === 'touch' || !isActive) {
       return;
     }
     updatePointer(event);
@@ -346,27 +339,64 @@
     pointer.active = false;
   });
 
-  // 移动端：手指按下时爆散一次，按住滑动期间持续排斥
-  logo.addEventListener('pointerdown', (event) => {
-    if (event.pointerType !== 'touch' || !isActive || activeTouchId !== null) {
-      return;
+  // 移动端：统一使用 Touch Events，兼容微信内置浏览器等 WebView
+  // 手指按下时爆散一次，按住滑动期间持续排斥
+  function findTouch(touchList, identifier) {
+    for (const touch of touchList) {
+      if (touch.identifier === identifier) {
+        return touch;
+      }
     }
-    activeTouchId = event.pointerId;
-    logo.setPointerCapture(event.pointerId);
-    updatePointer(event);
-    scatterParticles(pointer.x, pointer.y);
-  });
+    return null;
+  }
+
+  logo.addEventListener(
+    'touchstart',
+    (event) => {
+      if (!isActive || activeTouchId !== null) {
+        return;
+      }
+      const touch = event.changedTouches[0];
+      if (!touch) {
+        return;
+      }
+      activeTouchId = touch.identifier;
+      updatePointer(touch);
+      scatterParticles(pointer.x, pointer.y);
+    },
+    { passive: true }
+  );
+
+  logo.addEventListener(
+    'touchmove',
+    (event) => {
+      if (!isActive || activeTouchId === null) {
+        return;
+      }
+      const touch = findTouch(event.changedTouches, activeTouchId);
+      if (!touch) {
+        return;
+      }
+      // 旧内核不识别 touch-action: none，主动阻止页面滚动
+      event.preventDefault();
+      updatePointer(touch);
+    },
+    { passive: false }
+  );
 
   function releaseTouch(event) {
-    if (event.pointerId !== activeTouchId) {
+    if (activeTouchId === null) {
+      return;
+    }
+    if (!findTouch(event.changedTouches, activeTouchId)) {
       return;
     }
     activeTouchId = null;
     pointer.active = false;
   }
 
-  logo.addEventListener('pointerup', releaseTouch);
-  logo.addEventListener('pointercancel', releaseTouch);
+  logo.addEventListener('touchend', releaseTouch);
+  logo.addEventListener('touchcancel', releaseTouch);
 
   window.addEventListener('resize', () => {
     if (!logo.classList.contains(READY_CLASS)) {
