@@ -1,11 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ComingSoonCard from '../components/ComingSoonCard.astro';
+import RouteMap from '../components/RouteMap.astro';
 
+const base = import.meta.env.BASE_URL;
 const title = '线路图｜傻鸡巴士 SJ Bus';
-const description = '傻鸡巴士（SJ Bus）线路图页面，正在建设中。';
+const description = '傻鸡巴士（SJ Bus）线路图：A 线、夜 1 路与暂缓开通路段，查看各站点与换乘信息。';
 ---
 
 <BaseLayout title={title} description={description} path="routes/" pageId="routes">
-  <ComingSoonCard title="线路图" titleKey="routeMap" />
+  <RouteMap />
+  <Fragment slot="scripts">
+    <script is:inline src={`${base}assets/js/route-map.js`}></script>
+  </Fragment>
 </BaseLayout>

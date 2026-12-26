@@ -1,0 +1,129 @@
+---
+import RouteLegend from './RouteLegend.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<div class="view" id="view-routes">
+  <section class="card route-card" aria-label="线路图" data-i18n-aria-label="routeMap">
+    <header class="route-header">
+      <a class="back-btn" href={`${base}menu/`} aria-label="返回" data-i18n-aria-label="back">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 5 8 12 15 19" />
+        </svg>
+      </a>
+      <h1 class="route-title" data-i18n="routeMap">线路图</h1>
+    </header>
+
+    <div class="route-stage">
+      <svg class="route-map" viewBox="0 0 360 440" role="group" aria-label="傻鸡巴士线路图" data-i18n-aria-label="mapAria">
+        <!-- 未开通路段 -->
+        <path class="route-line route-line--unopened" data-routes="unopened" d="M 148 294 H 70 A 24 24 0 0 0 46 318 V 394" />
+        <!-- A 线 -->
+        <path class="route-line route-line--a" data-routes="a" d="M 259 30 V 190" pathLength="1" />
+        <!-- 夜 1 路 -->
+        <path class="route-line route-line--night" data-routes="night" d="M 259 190 V 270 A 24 24 0 0 1 235 294 H 148" pathLength="1" />
+
+        <!-- A 线标识 -->
+        <g class="line-badge line-badge--a" data-routes="a" aria-hidden="true">
+          <rect x="203" y="92" width="52" height="44" rx="9" />
+          <text x="229" y="125">A</text>
+        </g>
+
+        <!-- 夜 1 路标识 -->
+        <g class="line-badge line-badge--night" data-routes="night" aria-hidden="true">
+          <circle cx="276" cy="294" r="23" />
+          <text x="276" y="305">1</text>
+        </g>
+
+        <!-- 架子 -->
+        <g class="station" data-station="shelf" data-routes="a" role="button" tabindex="0" aria-pressed="false" aria-label="架子" data-i18n-aria-label="shelf">
+          <circle class="station-hit" cx="259" cy="30" r="22" />
+          <circle class="station-dot" cx="259" cy="30" r="6.5" />
+          <text class="station-name" x="272" y="28" data-i18n="shelf">架子</text>
+          <text class="station-sub" x="272" y="42" data-i18n="shelfSub">Shelf</text>
+        </g>
+
+        <!-- 房间B门口（换乘） -->
+        <g class="station" data-station="bedroomDoor" data-routes="a night" role="button" tabindex="0" aria-pressed="false" aria-label="房间B门口" data-i18n-aria-label="bedroomDoor">
+          <circle class="station-hit" cx="259" cy="190" r="24" />
+          <g transform="translate(259 190)">
+            <g class="station-change">
+              <circle r="11" />
+              <path d="M -5 -2.5 H 4 M 1.5 -5.5 L 4.5 -2.5 L 1.5 0.5" />
+              <path d="M 5 2.5 H -4 M -1.5 5.5 L -4.5 2.5 L -1.5 -0.5" />
+            </g>
+          </g>
+          <text class="station-name" x="276" y="186" data-i18n="bedroomDoor">房间B门口</text>
+          <text class="station-sub" x="276" y="201" data-i18n="bedroomDoorSub">Bedroom B Door</text>
+        </g>
+
+        <!-- 房间B总站（换乘） -->
+        <g class="station" data-station="bedroomTerminal" data-routes="night unopened" role="button" tabindex="0" aria-pressed="false" aria-label="房间B总站" data-i18n-aria-label="bedroomTerminal">
+          <circle class="station-hit" cx="148" cy="294" r="24" />
+          <g transform="translate(148 294)">
+            <g class="station-change">
+              <circle r="11" />
+              <path d="M -5 -2.5 H 4 M 1.5 -5.5 L 4.5 -2.5 L 1.5 0.5" />
+              <path d="M 5 2.5 H -4 M -1.5 5.5 L -4.5 2.5 L -1.5 -0.5" />
+            </g>
+          </g>
+          <text class="station-name" x="148" y="326" text-anchor="middle" data-i18n="bedroomTerminal">房间B总站</text>
+          <text class="station-sub" x="148" y="342" text-anchor="middle" data-i18n="bedroomTerminalSub">Bedroom B Terminal</text>
+        </g>
+
+        <!-- 幼儿园（暂缓开通） -->
+        <g class="station station--pending" data-station="school" data-routes="unopened" role="button" tabindex="0" aria-pressed="false" aria-label="幼儿园（暂缓开通）" data-i18n-aria-label="schoolAria">
+          <circle class="station-hit" cx="46" cy="394" r="24" />
+          <circle class="station-dot station-dot--pending" cx="46" cy="394" r="8" />
+          <text class="station-name" x="60" y="391" data-i18n="school">幼儿园</text>
+          <text class="station-sub" x="60" y="405" data-i18n="schoolSub">School</text>
+          <text class="station-note" x="60" y="418" data-i18n="schoolPending">（暂缓开通）</text>
+        </g>
+      </svg>
+      <p class="route-hint" id="route-hint" data-i18n="mapHint">点击站点或图例查看线路详情</p>
+    </div>
+
+    <RouteLegend />
+
+    <div class="station-panel" id="station-panel" aria-live="polite" hidden>
+      <button class="station-panel-close" id="station-panel-close" type="button" aria-label="关闭" data-i18n-aria-label="close">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+        </svg>
+      </button>
+
+      <div class="station-panel-body" data-panel="shelf" hidden>
+        <p class="station-panel-name"><span data-i18n="shelf">架子</span><span class="station-panel-sub" data-i18n="shelfSub">Shelf</span></p>
+        <div class="station-panel-tags"><span class="tag tag--a" data-i18n="tagLineA">A 线</span></div>
+        <p class="station-panel-desc" data-i18n="shelfDesc">A 线起点站，从这里出发前往房间 B。</p>
+      </div>
+
+      <div class="station-panel-body" data-panel="bedroomDoor" hidden>
+        <p class="station-panel-name"><span data-i18n="bedroomDoor">房间B门口</span><span class="station-panel-sub" data-i18n="bedroomDoorSub">Bedroom B Door</span></p>
+        <div class="station-panel-tags">
+          <span class="tag tag--a" data-i18n="tagLineA">A 线</span>
+          <span class="tag tag--night" data-i18n="tagNight">夜 1 路</span>
+          <span class="tag" data-i18n="tagChange">换乘</span>
+        </div>
+        <p class="station-panel-desc" data-i18n="bedroomDoorDesc">A 线与夜 1 路在此换乘，可继续前往房间 B 总站。</p>
+      </div>
+
+      <div class="station-panel-body" data-panel="bedroomTerminal" hidden>
+        <p class="station-panel-name"><span data-i18n="bedroomTerminal">房间B总站</span><span class="station-panel-sub" data-i18n="bedroomTerminalSub">Bedroom B Terminal</span></p>
+        <div class="station-panel-tags">
+          <span class="tag tag--night" data-i18n="tagNight">夜 1 路</span>
+          <span class="tag" data-i18n="tagChange">换乘</span>
+        </div>
+        <p class="station-panel-desc" data-i18n="bedroomTerminalDesc">夜 1 路终点站，站外连接暂缓开通路段。</p>
+      </div>
+
+      <div class="station-panel-body" data-panel="school" hidden>
+        <p class="station-panel-name"><span data-i18n="school">幼儿园</span><span class="station-panel-sub" data-i18n="schoolSub">School</span></p>
+        <div class="station-panel-tags"><span class="tag tag--pending" data-i18n="tagPending">暂缓开通</span></div>
+        <p class="station-panel-desc" data-i18n="schoolDesc">该站暂缓开通，敬请期待。</p>
+      </div>
+    </div>
+  </section>
+</div>
