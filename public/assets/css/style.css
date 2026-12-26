@@ -779,6 +779,12 @@ html[lang="en"] .station[data-station="bedroomDoor"] text {
   border-right: 2px solid var(--color-text);
   font-size: 1.12rem;
   line-height: 1.15;
+  text-align: center;
+}
+
+/* 固定为单字宽度，确保「图」「例」上下排列且水平居中 */
+.legend-side--cn span {
+  width: 1em;
 }
 
 .legend-side--en {
@@ -801,13 +807,18 @@ html[lang="en"] .station[data-station="bedroomDoor"] text {
   display: grid;
 }
 
+.legend-row--top,
+.legend-row--bottom {
+  grid-template-columns: 1.4fr 0.5fr 0.55fr 0.55fr;
+}
+
 .legend-row--top {
-  grid-template-columns: 1.15fr 1fr;
   border-bottom: 2px solid var(--color-text);
 }
 
-.legend-row--bottom {
-  grid-template-columns: 1.3fr 0.92fr 1.45fr 0.92fr;
+/* 未开通单元格跨过底部三个图标列，分隔线与参考图对齐 */
+.legend-row--top .legend-cell:last-child {
+  grid-column: 2 / -1;
 }
 
 .legend-cell {
@@ -827,6 +838,30 @@ html[lang="en"] .station[data-station="bedroomDoor"] text {
 
 .legend-cell:last-child {
   border-right: 0;
+}
+
+/* 车站 / 暂缓开通 / 换乘：图标在上、文字在下 */
+.legend-cell--static {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 1px;
+  text-align: center;
+}
+
+.legend-cell--static .legend-label {
+  align-items: center;
+}
+
+.legend-cell--static .legend-cn {
+  font-size: clamp(0.58rem, 2.65vw, 0.68rem);
+}
+
+/* 英文说明较长，字号随视口收缩以适配参考图的等宽三列 */
+.legend-cell--static .legend-en {
+  font-size: clamp(0.3rem, 1.44vw, 0.42rem);
+  letter-spacing: -0.01em;
 }
 
 .legend-cell--action {
