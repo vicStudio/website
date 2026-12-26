@@ -615,12 +615,17 @@ body {
   transition: stroke-width 0.2s ease;
 }
 
-.station-change path {
+.station-change .change-arc {
   fill: none;
   stroke: var(--color-text);
-  stroke-width: 1.9;
+  stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.station-change .change-head {
+  fill: var(--color-text);
+  stroke: none;
 }
 
 .station-name {
@@ -680,8 +685,12 @@ html[lang="en"] .station[data-station="bedroomDoor"] text {
   stroke-width: 3.8;
 }
 
-.station.is-selected .station-change path {
+.station.is-selected .station-change .change-arc {
   stroke: var(--route-blue);
+}
+
+.station.is-selected .station-change .change-head {
+  fill: var(--route-blue);
 }
 
 .station.is-selected .station-dot {
