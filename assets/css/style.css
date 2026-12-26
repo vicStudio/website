@@ -53,6 +53,7 @@ body {
 }
 
 .page {
+  position: relative;
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -154,7 +155,10 @@ body {
 }
 
 .lang-switcher {
-  position: relative;
+  position: absolute;
+  top: calc(var(--safe-top) + 28px);
+  right: calc(var(--safe-right) + 20px);
+  z-index: 20;
 }
 
 .lang-btn {
