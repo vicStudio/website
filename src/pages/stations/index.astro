@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { STATIONS } from '../../data/stations';
+
+const base = import.meta.env.BASE_URL;
+const title = '站点信息｜傻鸡巴士 SJ Bus';
+const description =
+  '傻鸡巴士（SJ Bus）站点信息：架子、房间B门口与房间B总站的站点详情。';
+---
+
+<BaseLayout title={title} description={description} path="stations/" pageId="stations">
+  <div class="view" id="view-stations">
+    <section
+      class="card station-info-card"
+      aria-label="站点信息"
+      data-i18n-aria-label="stationInfo"
+    >
+      <header class="route-header">
+        <a
+          class="back-btn"
+          href={`${base}menu/`}
+          aria-label="返回"
+          data-i18n-aria-label="back"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="15 5 8 12 15 19" />
+          </svg>
+        </a>
+        <h1 class="route-title" data-i18n="stationInfo">站点信息</h1>
+      </header>
+
+      <ul class="station-info-list">
+        {
+          STATIONS.map((station) => (
+            <li>
+              <a
+                class="station-info-item"
+                href={`${base}stations/${station.id}/`}
+              >
+                <div class="station-info-head">
+                  {station.marker === 'change' ? (
+                    <span class="station-info-marker station-info-marker--change" aria-hidden="true">
+                      <svg
+                        viewBox="0 0 24 24"
+                        width="100%"
+                        height="100%"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <circle cx="12" cy="12" r="10" />
+                        <path stroke-width="2.3" d="M 12 7.3 A 4.7 4.7 0 0 0 7.3 12" />
+                        <path stroke-width="2.3" d="M 12 16.7 A 4.7 4.7 0 0 0 16.7 12" />
+                        <path fill="currentColor" stroke="none" d="M 4.3 12 H 10.3 L 7.3 15.9 Z" />
+                        <path fill="currentColor" stroke="none" d="M 19.7 12 H 13.7 L 16.7 8.1 Z" />
+                      </svg>
+                    </span>
+                  ) : (
+                    <span
+                      class={`station-info-marker station-info-marker--${station.marker}`}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <p class="station-info-name">
+                    <span data-i18n={station.nameKey}>{station.name}</span>
+                    <span class="station-info-sub" data-i18n={station.subKey}>
+                      {station.sub}
+                    </span>
+                  </p>
+                  <span class="station-info-arrow" aria-hidden="true">›</span>
+                </div>
+                <div class="station-info-tags">
+                  {station.tags.map((tag) => (
+                    <span class:list={['tag', tag.className]} data-i18n={tag.i18nKey}>
+                      {tag.label}
+                    </span>
+                  ))}
+                </div>
+                <p class="station-info-desc" data-i18n={station.descKey}>
+                  {station.desc}
+                </p>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

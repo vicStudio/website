@@ -60,6 +60,8 @@ const TRANSLATIONS = {
     bedroomDoorDesc: 'A 线与夜 1 路在此换乘，可继续前往房间 B 总站。',
     bedroomTerminalDesc: 'A 线与夜 1 路终点站，站外连接暂缓开通路段。',
     schoolDesc: '该站暂缓开通，敬请期待。',
+    firstBus: '首班车',
+    lastBus: '末班车',
     close: '关闭',
   },
   'zh-TW': {
@@ -114,6 +116,8 @@ const TRANSLATIONS = {
     bedroomDoorDesc: 'A 線與夜 1 路在此換乘，可繼續前往房間 B 總站。',
     bedroomTerminalDesc: 'A 線與夜 1 路終點站，站外連接暫緩開通路段。',
     schoolDesc: '該站暫緩開通，敬請期待。',
+    firstBus: '首班車',
+    lastBus: '末班車',
     close: '關閉',
   },
   en: {
@@ -168,6 +172,8 @@ const TRANSLATIONS = {
     bedroomDoorDesc: 'Transfer between Line A and Night Bus 1 to reach Bedroom B Terminal.',
     bedroomTerminalDesc: 'Line A and Night Bus 1 terminate here, connecting to the section not open yet.',
     schoolDesc: 'This station is not open yet. Stay tuned.',
+    firstBus: 'First Bus',
+    lastBus: 'Last Bus',
     close: 'Close',
   },
 };

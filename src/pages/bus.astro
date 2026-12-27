@@ -1,11 +1,120 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ComingSoonCard from '../components/ComingSoonCard.astro';
+import { STATIONS, type LineId } from '../data/stations';
 
+interface BusLine {
+  id: LineId;
+  badgeText: string;
+  name: string;
+  nameKey: string;
+}
+
+const base = import.meta.env.BASE_URL;
 const title = '巴士路线｜傻鸡巴士 SJ Bus';
-const description = '傻鸡巴士（SJ Bus）巴士路线页面，正在建设中。';
+const description = '傻鸡巴士（SJ Bus）巴士路线：A 线与夜 1 路走向及沿途站点。';
+
+const BUS_LINES: BusLine[] = [
+  { id: 'a', badgeText: 'A', name: 'A 线', nameKey: 'tagLineA' },
+  { id: 'night', badgeText: '1', name: '夜 1 路', nameKey: 'tagNight' },
+];
+
+const getLineStations = (lineId: LineId) =>
+  STATIONS.filter((station) => station.lines.some((line) => line.id === lineId));
 ---
 
 <BaseLayout title={title} description={description} path="bus/" pageId="bus">
-  <ComingSoonCard title="巴士路线" titleKey="busRoutes" />
+  <div class="view" id="view-bus">
+    <section class="card bus-card" aria-label="巴士路线" data-i18n-aria-label="busRoutes">
+      <header class="route-header">
+        <a
+          class="back-btn"
+          href={`${base}menu/`}
+          aria-label="返回"
+          data-i18n-aria-label="back"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="15 5 8 12 15 19" />
+          </svg>
+        </a>
+        <h1 class="route-title" data-i18n="busRoutes">巴士路线</h1>
+      </header>
+
+      <div class="bus-lines">
+        {
+          BUS_LINES.map((line) => (
+            <section class={`bus-line bus-line--${line.id}`}>
+              <div class="bus-line-head">
+                <span class={`timetable-badge timetable-badge--${line.id}`} aria-hidden="true">
+                  {line.badgeText}
+                </span>
+                <h2
+                  class={`timetable-line-name timetable-line-name--${line.id}`}
+                  data-i18n={line.nameKey}
+                >
+                  {line.name}
+                </h2>
+              </div>
+              <ol class="bus-stops">
+                {getLineStations(line.id).map((station) => (
+                  <li class="bus-stop">
+                    <span class="bus-stop-marker" aria-hidden="true">
+                      {station.marker === 'change' ? (
+                        <svg
+                          class="bus-stop-change"
+                          viewBox="0 0 24 24"
+                          width="20"
+                          height="20"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <circle cx="12" cy="12" r="10" />
+                          <path stroke-width="2.3" d="M 12 7.3 A 4.7 4.7 0 0 0 7.3 12" />
+                          <path stroke-width="2.3" d="M 12 16.7 A 4.7 4.7 0 0 0 16.7 12" />
+                          <path fill="currentColor" stroke="none" d="M 4.3 12 H 10.3 L 7.3 15.9 Z" />
+                          <path fill="currentColor" stroke="none" d="M 19.7 12 H 13.7 L 16.7 8.1 Z" />
+                        </svg>
+                      ) : (
+                        <span class="bus-stop-dot" />
+                      )}
+                    </span>
+                    <span class="bus-stop-name">
+                      <span class="bus-stop-cn" data-i18n={station.nameKey}>
+                        {station.name}
+                      </span>
+                      <span class="bus-stop-sub" data-i18n={station.subKey}>
+                        {station.sub}
+                      </span>
+                      {station.lines
+                        .filter((stationLine) => stationLine.id !== line.id)
+                        .map((transferLine) => (
+                          <span
+                            class={`tag bus-stop-transfer tag--${transferLine.id}`}
+                          >
+                            <span data-i18n="tagChange">换乘</span>
+                            <span data-i18n={transferLine.nameKey}>{transferLine.name}</span>
+                          </span>
+                        ))}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))
+        }
+      </div>
+    </section>
+  </div>
 </BaseLayout>

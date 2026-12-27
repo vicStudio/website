@@ -1226,6 +1226,323 @@ html[lang="en"] .station[data-station="bedroomDoor"] text {
   opacity: 0.78;
 }
 
+/* ========== 站点信息页面 ========== */
+
+.station-info-card {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  padding-bottom: calc(var(--safe-bottom) + 24px);
+}
+
+.station-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+  list-style: none;
+}
+
+.station-info-item {
+  display: block;
+  padding: 14px 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  background: var(--surface-tint);
+  color: inherit;
+  text-decoration: none;
+}
+
+a.station-info-item {
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+@media (hover: hover) {
+  a.station-info-item:hover {
+    border-color: var(--color-text);
+  }
+}
+
+a.station-info-item:active {
+  background: var(--surface-pressed);
+}
+
+a.station-info-item:focus-visible {
+  outline: 2px solid var(--route-blue);
+  outline-offset: 2px;
+}
+
+.station-info-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.station-info-arrow {
+  margin-left: auto;
+  font-size: 1.5rem;
+  line-height: 1;
+  opacity: 0.45;
+}
+
+.station-info-marker {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.station-info-marker--station {
+  width: 14px;
+  height: 14px;
+  margin: 0 3px;
+  border: 3px solid var(--color-text);
+  border-radius: 50%;
+  background: var(--color-bg);
+}
+
+.station-info-marker--change {
+  width: 20px;
+  height: 20px;
+  color: var(--color-text);
+}
+
+.station-info-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.station-info-sub {
+  font-size: 0.78rem;
+  font-weight: 400;
+  opacity: 0.65;
+}
+
+.station-info-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.station-info-desc {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  opacity: 0.78;
+}
+
+/* ========== 站点详情页 ========== */
+
+.station-detail-card {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  padding-bottom: calc(var(--safe-bottom) + 24px);
+}
+
+.station-detail-summary {
+  margin-top: 18px;
+}
+
+.station-timetable {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.timetable-block {
+  padding: 14px 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+}
+
+.timetable-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.timetable-badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.timetable-badge--a {
+  width: 24px;
+  height: 22px;
+  border: 2px solid var(--color-text);
+  border-radius: 5px;
+  font-size: 0.9rem;
+}
+
+.timetable-badge--night {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--route-blue);
+  border-radius: 50%;
+  color: var(--route-blue);
+  font-size: 0.76rem;
+}
+
+.timetable-line-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.timetable-line-name--night {
+  color: var(--route-blue);
+}
+
+.timetable-times {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.timetable-time {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-tint);
+}
+
+.timetable-time dt {
+  font-size: 0.75rem;
+  opacity: 0.65;
+}
+
+.timetable-time dd {
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* ========== 巴士路线页面 ========== */
+
+.bus-card {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  padding-bottom: calc(var(--safe-bottom) + 24px);
+}
+
+.bus-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.bus-line {
+  --bus-line-color: var(--color-text);
+  padding: 14px 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  background: var(--surface-tint);
+}
+
+.bus-line--night {
+  --bus-line-color: var(--route-blue);
+}
+
+.bus-line-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bus-stops {
+  margin-top: 10px;
+  list-style: none;
+}
+
+.bus-stop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+}
+
+/* 站点之间的连接线 */
+.bus-stop:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 9px;
+  z-index: 0;
+  width: 2px;
+  height: 100%;
+  background: var(--bus-line-color);
+}
+
+.bus-stop-marker {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.bus-stop-dot {
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--bus-line-color);
+  border-radius: 50%;
+  background: var(--color-bg);
+}
+
+.bus-stop-change {
+  display: block;
+}
+
+.bus-stop-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.bus-stop-cn {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.bus-stop-sub {
+  font-size: 0.78rem;
+  opacity: 0.65;
+}
+
+.bus-stop-transfer {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 0.7rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .route-line--a,
   .route-line--night {

@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { STATIONS, type StationInfo } from '../../data/stations';
+
+interface Props {
+  station: StationInfo;
+}
+
+export function getStaticPaths() {
+  return STATIONS.map((station) => ({
+    params: { id: station.id },
+    props: { station },
+  }));
+}
+
+const { station } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const title = `${station.name}｜站点信息｜傻鸡巴士 SJ Bus`;
+const description = `傻鸡巴士（SJ Bus）${station.name}站点详情：${station.desc}`;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={`stations/${station.id}/`}
+  pageId="stationDetail"
+>
+  <div class="view" id="view-station-detail">
+    <section
+      class="card station-detail-card"
+      aria-label={station.name}
+      data-i18n-aria-label={station.nameKey}
+    >
+      <header class="route-header">
+        <a
+          class="back-btn"
+          href={`${base}stations/`}
+          aria-label="返回"
+          data-i18n-aria-label="back"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="15 5 8 12 15 19" />
+          </svg>
+        </a>
+        <h1 class="route-title" data-i18n={station.nameKey}>{station.name}</h1>
+      </header>
+
+      <div class="station-info-item station-detail-summary">
+        <div class="station-info-head">
+          {station.marker === 'change' ? (
+            <span class="station-info-marker station-info-marker--change" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                width="100%"
+                height="100%"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path stroke-width="2.3" d="M 12 7.3 A 4.7 4.7 0 0 0 7.3 12" />
+                <path stroke-width="2.3" d="M 12 16.7 A 4.7 4.7 0 0 0 16.7 12" />
+                <path fill="currentColor" stroke="none" d="M 4.3 12 H 10.3 L 7.3 15.9 Z" />
+                <path fill="currentColor" stroke="none" d="M 19.7 12 H 13.7 L 16.7 8.1 Z" />
+              </svg>
+            </span>
+          ) : (
+            <span
+              class={`station-info-marker station-info-marker--${station.marker}`}
+              aria-hidden="true"
+            />
+          )}
+          <p class="station-info-name">
+            <span data-i18n={station.nameKey}>{station.name}</span>
+            <span class="station-info-sub" data-i18n={station.subKey}>{station.sub}</span>
+          </p>
+        </div>
+        <div class="station-info-tags">
+          {station.tags.map((tag) => (
+            <span class:list={['tag', tag.className]} data-i18n={tag.i18nKey}>
+              {tag.label}
+            </span>
+          ))}
+        </div>
+        <p class="station-info-desc" data-i18n={station.descKey}>{station.desc}</p>
+      </div>
+
+      <div class="station-timetable">
+        {
+          station.lines.map((line) => (
+            <section class="timetable-block">
+              <div class="timetable-line">
+                <span
+                  class={`timetable-badge timetable-badge--${line.id}`}
+                  aria-hidden="true"
+                >
+                  {line.badgeText}
+                </span>
+                <h2
+                  class={`timetable-line-name timetable-line-name--${line.id}`}
+                  data-i18n={line.nameKey}
+                >
+                  {line.name}
+                </h2>
+              </div>
+              <dl class="timetable-times">
+                <div class="timetable-time">
+                  <dt data-i18n="firstBus">首班车</dt>
+                  <dd>{line.firstBus}</dd>
+                </div>
+                <div class="timetable-time">
+                  <dt data-i18n="lastBus">末班车</dt>
+                  <dd>{line.lastBus}</dd>
+                </div>
+              </dl>
+            </section>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</BaseLayout>
