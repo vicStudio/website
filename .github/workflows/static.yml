@@ -11,6 +11,7 @@ on:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
+  actions: write
   contents: read
   pages: write
   id-token: write
@@ -44,6 +45,26 @@ jobs:
         run: pnpm build
       - name: Setup Pages
         uses: actions/configure-pages@v6
+      - name: Delete stale github-pages artifacts
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const { data } = await github.rest.actions.listWorkflowRunArtifacts({
+              owner,
+              repo,
+              run_id: context.runId,
+            });
+            const stale = data.artifacts.filter(
+              (artifact) => artifact.name === 'github-pages' && !artifact.expired,
+            );
+            for (const artifact of stale) {
+              await github.rest.actions.deleteArtifact({
+                owner,
+                repo,
+                artifact_id: artifact.id,
+              });
+            }
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
