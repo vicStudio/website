@@ -382,8 +382,37 @@ body {
   opacity: 0.7;
 }
 
+/* 首页开机入场：粒子先汇聚，文字与操作入口随后错峰浮现 */
+.card--intro .card-name {
+  animation: intro-fade-in 0.55s ease-out 0.35s backwards;
+}
+
+.card--intro .card-desc {
+  animation: intro-fade-in 0.55s ease-out 0.45s backwards;
+}
+
+.card--intro .card-arrow {
+  animation: intro-fade-in 0.55s ease-out 0.55s backwards;
+}
+
+.card--intro .card-author {
+  animation: intro-fade-in 0.55s ease-out 0.65s backwards;
+}
+
+/* 未声明 100% 帧，结束时自动回到各元素自身的透明度与变换（如副标题 opacity: 0.75） */
+@keyframes intro-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .view {
+  .view,
+  .card--intro .card-name,
+  .card--intro .card-desc,
+  .card--intro .card-arrow,
+  .card--intro .card-author {
     animation: none;
   }
 }
