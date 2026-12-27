@@ -14,7 +14,8 @@
     minConvergeMs: 680,
     maxConvergeMs: 900,
     maxDelayMs: 160,
-    autoRemoveMs: 1750,
+    // 晚于 CSS 的 1.85s 停留 + 0.4s 淡出结束时间
+    autoRemoveMs: 2350,
     maxDevicePixelRatio: 2,
   };
 
