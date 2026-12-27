@@ -1,11 +1,47 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ComingSoonCard from '../components/ComingSoonCard.astro';
 
+const base = import.meta.env.BASE_URL;
 const title = '关于我们｜傻鸡巴士 SJ Bus';
-const description = '傻鸡巴士（SJ Bus）关于我们页面，正在建设中。';
+const description =
+  '傻鸡巴士（SJ Bus）关于我们：我叫 Ian，10 岁，四年级小学生，这是我第一个做的网站，请大家多多指教。';
 ---
 
 <BaseLayout title={title} description={description} path="about/" pageId="about">
-  <ComingSoonCard title="关于我们" titleKey="aboutUs" />
+  <div class="view" id="view-about">
+    <section class="card about-card" aria-label="关于我们" data-i18n-aria-label="aboutUs">
+      <header class="route-header">
+        <a
+          class="back-btn"
+          href={`${base}menu/`}
+          aria-label="返回"
+          data-i18n-aria-label="back"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="15 5 8 12 15 19" />
+          </svg>
+        </a>
+        <h1 class="route-title" data-i18n="aboutUs">关于我们</h1>
+      </header>
+
+      <div class="about-body">
+        <p class="about-lead" data-i18n="aboutLead">
+          大家好！我叫 Ian，今年 10 岁，是个四年级的小学生，也是个爱研究交通线路的男孩子。
+        </p>
+        <p class="about-text" data-i18n="aboutText">
+          这是我第一次做网站，是我和我的搭档 DeepSeek 一起完成的。里面放了线路图、站点信息和巴士路线。可能有些地方还做得不够好，请大家多多指教！
+        </p>
+      </div>
+    </section>
+  </div>
 </BaseLayout>
