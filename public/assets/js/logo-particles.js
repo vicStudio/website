@@ -22,7 +22,6 @@
     repelRadius: 34,
     repelStrength: 2.2,
     burstSpeed: 2.4,
-    introInitialSpeed: 1.2,
     // 触摸按住越久打散能量越高，松手后能量衰减、弹簧变软，恢复时间随之变长
     chargeFillMs: 1600,
     chargeDecayMs: 2600,
@@ -60,7 +59,6 @@
   let elapsed = 0;
   let isActive = false;
   let isVisible = true;
-  let shouldPlayIntro = true;
 
   const pointer = { x: 0, y: 0, active: false };
   let activeTouchId = null;
@@ -124,7 +122,7 @@
     return targets;
   }
 
-  function createParticles(scatter = false) {
+  function createParticles() {
     particles = sampleTargets().map((target) => {
       const radius = randomBetween(CONFIG.minParticleRadius, CONFIG.maxParticleRadius);
       const homeX = clamp(
@@ -137,15 +135,13 @@
         radius,
         height - radius
       );
-      const angle = randomBetween(0, Math.PI * 2);
-      const initialSpeed = scatter ? randomBetween(0, CONFIG.introInitialSpeed) : 0;
       return {
         homeX,
         homeY,
-        x: scatter ? randomBetween(radius, width - radius) : homeX,
-        y: scatter ? randomBetween(radius, height - radius) : homeY,
-        vx: Math.cos(angle) * initialSpeed,
-        vy: Math.sin(angle) * initialSpeed,
+        x: homeX,
+        y: homeY,
+        vx: 0,
+        vy: 0,
         radius,
         phase: randomBetween(0, Math.PI * 2),
         twinklePhase: randomBetween(0, Math.PI * 2),
@@ -296,9 +292,7 @@
       return;
     }
     refreshColor();
-    // 本次页面加载首次启用时播放粒子汇聚，后续交互或尺寸变化不重复播放
-    createParticles(shouldPlayIntro);
-    shouldPlayIntro = false;
+    createParticles();
     logo.classList.add(READY_CLASS);
     isActive = true;
   }

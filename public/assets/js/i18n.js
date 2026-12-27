@@ -11,6 +11,8 @@ const TRANSLATIONS = {
   'zh-CN': {
     pageDescription: '傻鸡巴士（SJ Bus）是由 10 岁的 Ian 制作的巴士主题小站，提供线路图、站点信息、巴士路线与关于我们等内容，支持简体中文、繁體中文与 English。',
     cardAria: 'SJ Bus 傻鸡巴士',
+    bootAria: '傻鸡巴士启动画面',
+    skipIntro: '跳过',
     cardIntro: '傻鸡巴士（SJ Bus）是涵盖线路图、站点信息、巴士路线与关于我们的巴士主题小站，支持简体中文、繁體中文与 English。',
     cardAuthor: 'Created by 10-year-old Ian',
     enterAria: '进入 SJ Bus',
@@ -63,6 +65,8 @@ const TRANSLATIONS = {
   'zh-TW': {
     pageDescription: '傻雞巴士（SJ Bus）是由 10 歲的 Ian 製作的巴士主題小站，提供路線圖、站點資訊、巴士路線與關於我們等內容，支援簡體中文、繁體中文與 English。',
     cardAria: 'SJ Bus 傻雞巴士',
+    bootAria: '傻雞巴士啟動畫面',
+    skipIntro: '跳過',
     cardIntro: '傻雞巴士（SJ Bus）是涵蓋路線圖、站點資訊、巴士路線與關於我們的巴士主題小站，支援簡體中文、繁體中文與 English。',
     cardAuthor: 'Created by 10-year-old Ian',
     enterAria: '進入 SJ Bus',
@@ -115,6 +119,8 @@ const TRANSLATIONS = {
   en: {
     pageDescription: 'SJ Bus is a bus-themed mini site made by 10-year-old Ian, featuring a route map, station info, bus routes and an about page. Available in Simplified Chinese, Traditional Chinese and English.',
     cardAria: 'SJ Bus',
+    bootAria: 'SJ Bus intro',
+    skipIntro: 'Skip',
     cardIntro: 'SJ Bus is a bus-themed mini site covering the route map, station info, bus routes and about us, available in Simplified Chinese, Traditional Chinese and English.',
     cardAuthor: 'Created by 10-year-old Ian',
     enterAria: 'Enter SJ Bus',

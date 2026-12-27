@@ -8,9 +8,20 @@ const description = '傻鸡巴士（SJ Bus）是由 10 岁的 Ian 制作的巴�
 ---
 
 <BaseLayout title={title} description={description} pageId="home" includeWebsiteSchema>
+  <Fragment slot="overlay">
+    <div class="boot-splash" id="boot-splash" role="dialog" aria-modal="true" aria-label="傻鸡巴士启动画面" data-i18n-aria-label="bootAria">
+      <div class="boot-splash-logo" aria-hidden="true">
+        <canvas class="boot-splash-canvas"></canvas>
+      </div>
+      <p class="boot-splash-title">傻鸡巴士</p>
+      <p class="boot-splash-subtitle">SJ Bus</p>
+      <button class="boot-splash-skip" type="button" data-i18n="skipIntro">跳过</button>
+    </div>
+  </Fragment>
   <HomeCard />
   <Fragment slot="scripts">
     <script is:inline src={`${base}assets/js/logo-art.js`}></script>
     <script is:inline src={`${base}assets/js/logo-particles.js`}></script>
+    <script is:inline src={`${base}assets/js/boot-intro.js`}></script>
   </Fragment>
 </BaseLayout>
